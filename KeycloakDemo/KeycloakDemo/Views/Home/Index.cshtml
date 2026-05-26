@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<h1>Keycloak Demo</h1>
+
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="alert alert-success">
+        Привіт, <strong>@User.Identity.Name</strong>! Ти залогінений через Keycloak.
+    </div>
+
+    <div class="alert alert-success">
+        Твоя ролі <br />
+        Ролі: <strong>@string.Join(", ", User.Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))</strong>
+    </div>
+
+    <a asp-action="Profile" class="btn btn-primary me-2">Для всіх</a>
+    <a asp-action="Admin" class="btn btn-primary me-2">Тільки для Admin</a>
+    <a asp-action="Secret" class="btn btn-warning me-2">Тільки для Subscriber</a>
+    <a asp-action="Dashboard" class="btn btn-warning me-2">Тільки для User</a>
+    <a asp-action="Logout" class="btn btn-outline-danger">Вийти</a>
+}
+else
+{
+    <div class="alert alert-secondary">
+        Ви не авторизовані.
+    </div>
+    <a asp-action="Login" class="btn btn-success">Увійти через Keycloak</a>
+}
